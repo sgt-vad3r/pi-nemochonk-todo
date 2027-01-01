@@ -111,6 +111,11 @@ npm run check      # tsc --noEmit && node --test
 
 ## License
 
-MIT. `todo` schema and guidance originate from
+MIT for this package's own code (see [LICENSE](./LICENSE)).
+
+The `todo` tool schema and guidance are derived from
 [Mistral Vibe](https://github.com/mistralai/mistral-vibe)
-(`vibe/core/tools/builtins/todo.py`, `prompts/todo.md`).
+(`vibe/core/tools/builtins/todo.py`, `prompts/todo.md`), Copyright 2025 Mistral
+AI, licensed under Apache License 2.0. See
+[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) and
+[LICENSES/Apache-2.0.txt](./LICENSES/Apache-2.0.txt).

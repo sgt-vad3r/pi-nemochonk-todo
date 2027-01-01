@@ -13,6 +13,9 @@ All notable changes to this package.
 - Pure logic moved to `src/todo-logic.ts` (unit-tested).
 - Extension wiring covered by `test/extension.test.ts` (gating, events, state
   reconstruction, execution, prepareArguments, rendering, `/todo`).
+- Licensing: THIRD_PARTY_NOTICES.md and LICENSES/Apache-2.0.txt for the
+  Apache-2.0-derived schema descriptions and guidance from Mistral Vibe; file
+  headers carry change notices.
 - Package metadata for npm / Pi package gallery: `pi-package` keyword,
   peer dependencies, `files`, repository/homepage/bugs, LICENSE, CHANGELOG.
 

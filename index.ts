@@ -1,6 +1,16 @@
 /**
  * pi-nemochonk-todo
  *
+ * Copyright 2026 sgt-vad3r. Licensed under the MIT License (see LICENSE).
+ *
+ * Portions of this file are derived from mistralai/mistral-vibe
+ * (https://github.com/mistralai/mistral-vibe), Copyright 2025 Mistral AI,
+ * licensed under the Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt
+ * and THIRD_PARTY_NOTICES.md): the `todo` tool schema descriptions from
+ * `vibe/core/tools/builtins/todo.py` and the guidance adapted from
+ * `vibe/core/tools/builtins/prompts/todo.md`. Changes: ported from Python to
+ * TypeScript for Pi, added model gating and rendering.
+ *
  * Harness support for Mistral 5 Nano (NemoChonk) in Pi. Ports Mistral Vibe's
  * built-in `todo` tool, and activates it only while a NemoChonk model is in use.
  *

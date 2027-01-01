@@ -134,6 +134,17 @@ Started as `pi-nemochonk-tools`, then `pi-nemochonk-harness`, and is now
 The *tool* the model sees stays `todo`, because Vibe-trained models recognise
 that name.
 
+## Licensing
+
+Mistral Vibe is Apache License 2.0 (Copyright 2025 Mistral AI), and this
+package's todo schema descriptions and guidance are derived from
+vibe/core/tools/builtins/todo.py and prompts/todo.md. Its package licence is
+therefore MIT for this package's own code, with the derived portions under
+Apache 2.0: THIRD_PARTY_NOTICES.md records the source and the changes made,
+LICENSES/Apache-2.0.txt carries the licence text, and index.ts /
+src/todo-logic.ts carry change notices. Upstream's NOTICE (bundled GCC
+runtime) does not apply here.
+
 ## Not verified by the author
 
 The agent that wrote this had no Node in its sandbox, so `npm run check`

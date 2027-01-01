@@ -1,6 +1,15 @@
 /**
  * Pure todo-list logic for the `todo` tool.
  *
+ * Copyright 2026 sgt-vad3r. Licensed under the MIT License (see LICENSE).
+ *
+ * Portions derived from mistralai/mistral-vibe
+ * (https://github.com/mistralai/mistral-vibe), Copyright 2025 Mistral AI,
+ * licensed under the Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt
+ * and THIRD_PARTY_NOTICES.md): the validation rules from
+ * `vibe/core/tools/builtins/todo.py`. Changes: ported from Python to
+ * TypeScript for Pi.
+ *
  * Kept free of Pi imports so it can be unit-tested without the Pi runtime.
  * Semantics follow Mistral Vibe's `todo` tool
  * (vibe/core/tools/builtins/todo.py).
