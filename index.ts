@@ -156,9 +156,9 @@ export default function nemochonkTodo(pi: ExtensionAPI) {
 	 * the active set, so a non-NemoChonk model never sees the todo guidance.
 	 */
 	const sync = (model: ModelRef | undefined): void => {
-		if (process.env[DISABLED_ENV] === "0") return;
-		const want = isNemochonk(model);
 		const active = pi.getActiveTools();
+		const want =
+			process.env[DISABLED_ENV] !== "0" && isNemochonk(model);
 		const has = active.includes(TOOL_NAME);
 		if (want && !has) {
 			pi.setActiveTools([...new Set([...active, TOOL_NAME])]);
@@ -201,15 +201,21 @@ export default function nemochonkTodo(pi: ExtensionAPI) {
 				try {
 					return JSON.parse(args) as TodoParams;
 				} catch {
+					// SAFETY: Invalid JSON is returned unchanged so Pi's schema validation
+					// reports it; no valid TodoParams value is assumed here.
 					return args as unknown as TodoParams;
 				}
 			}
+			// SAFETY: Pi validates object arguments against todoParameters before
+			// execute; the cast only bridges StringEnum's static inference.
 			return args as unknown as TodoParams;
 		},
 		// Shared in-memory state: never run two todo calls concurrently.
 		executionMode: "sequential",
 
 		async execute(_toolCallId, params, _signal, _onUpdate, _ctx) {
+			// SAFETY: Pi validates params against todoParameters before execute;
+			// validateWrite still validates the todos payload at runtime.
 			const input = params as unknown as TodoInput;
 
 			if (input.action === "read") {
@@ -238,6 +244,8 @@ export default function nemochonkTodo(pi: ExtensionAPI) {
 		},
 
 		renderCall(args, theme) {
+			// SAFETY: Rendering only reads optional fields and guards todos with
+			// Array.isArray; malformed call arguments cannot affect execution.
 			const input = (args ?? {}) as unknown as Partial<TodoInput>;
 			let line = theme.fg("toolTitle", theme.bold("todo "));
 			line += theme.fg("muted", input.action ?? "");

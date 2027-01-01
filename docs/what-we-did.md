@@ -66,8 +66,8 @@ The tool is registered `defaultActive: false` and switched on by `sync()`:
   disables it again
 
 Because `promptGuidelines` follow the active tool set, a non-NemoChonk model
-never sees the todo guidance either. `PI_NEMOCHONK_TOOLS=0` disables activation
-entirely.
+never sees the todo guidance either. `PI_NEMOCHONK_TOOLS=0` disables the tool,
+including removing an already-active or restored instance.
 
 ### State model
 
@@ -145,7 +145,9 @@ LICENSES/Apache-2.0.txt carries the licence text, and index.ts /
 src/todo-logic.ts carry change notices. Upstream's NOTICE (bundled GCC
 runtime) does not apply here.
 
-## Not verified by the author
+## Verification status
 
-The agent that wrote this had no Node in its sandbox, so `npm run check`
-(typecheck + tests) and the actual Pi load were left to be run on the host.
+`npm run check` (typecheck + tests) passes on the host, including the
+kill-switch regression test. The extension has also been observed operating in
+a live NemoChonk Pi session. Live model switching, restart/resume, and
+compaction/resume remain unverified integration scenarios.
