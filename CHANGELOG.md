@@ -2,6 +2,12 @@
 
 All notable changes to this package.
 
+## [0.2.2] - 2027-01-01
+
+- Align promptGuidelines with Mistral Vibe's current `todo.md`: write the list
+  as soon as the steps are known and update after each step — never save
+  updates for the end; skip todo for simple answers or localized edits.
+
 ## [0.2.1] - 2027-01-01
 
 - Leaner `promptGuidelines`: plan once, update the list only when all steps

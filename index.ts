@@ -188,9 +188,9 @@ export default function nemochonkTodo(pi: ExtensionAPI) {
 			"to record the steps of a multi-step task; 'read' to view the current list.",
 		promptSnippet: "Track multi-step work in a todo list (action: read | write)",
 		promptGuidelines: [
-			"Use todo once to plan a task with 3 or more distinct steps before starting; skip it for simple work.",
-			"Write the complete list to todo with action='write'; each item needs a unique id and a content string.",
-			"Keep one todo in_progress at a time; do not rewrite the list after every step — update it again only when all steps finish or you are blocked.",
+			"Use todo to plan multi-step work such as a task with 3 or more distinct steps; skip it for simple answers or localized edits.",
+			"Write the list to todo as soon as the steps are known: use action='write' with the full list; each item needs a unique id and content.",
+			"Keep exactly one todo in_progress; after each step finishes, mark it completed and the next one in_progress — never save updates for the end.",
 			"Only mark a todo completed when the work is fully done: never if tests are failing or the change is partial.",
 			"After an interjection, re-read the todo list and resume the remaining items instead of stopping.",
 		],
