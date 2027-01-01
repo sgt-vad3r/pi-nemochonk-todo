@@ -35,7 +35,7 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { StringEnum } from "@earendil-works/pi-ai";
 import { Text } from "@earendil-works/pi-tui";
-import { Type } from "typebox";
+import { Type, type Static } from "typebox";
 import {
 	PRIORITIES,
 	STATUSES,
@@ -113,6 +113,11 @@ type TodoInput = {
 	action: "read" | "write";
 	todos?: TodoInputItem[];
 };
+
+// The type Pi expects `prepareArguments` to return: typebox's read of the
+// schema above (its StringEnum fields come through as `unknown`). Kept only
+// for the shim's signature; the code works with TodoInput.
+type TodoParams = Static<typeof todoParameters>;
 
 export default function nemochonkTodo(pi: ExtensionAPI) {
 	let todos: Todo[] = [];
@@ -196,12 +201,12 @@ export default function nemochonkTodo(pi: ExtensionAPI) {
 		prepareArguments(args) {
 			if (typeof args === "string") {
 				try {
-					return JSON.parse(args) as TodoInput;
+					return JSON.parse(args) as TodoParams;
 				} catch {
-					return args as unknown as TodoInput;
+					return args as unknown as TodoParams;
 				}
 			}
-			return args as TodoInput;
+			return args as unknown as TodoParams;
 		},
 		// Shared in-memory state: never run two todo calls concurrently.
 		executionMode: "sequential",
