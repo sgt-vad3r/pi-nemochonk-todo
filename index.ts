@@ -35,7 +35,7 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { StringEnum } from "@earendil-works/pi-ai";
 import { Text } from "@earendil-works/pi-tui";
-import { Type, type Static } from "typebox";
+import { Type } from "typebox";
 import {
 	PRIORITIES,
 	STATUSES,
@@ -45,6 +45,8 @@ import {
 	validateWrite,
 	type Todo,
 	type TodoDetails,
+	type TodoPriority,
+	type TodoStatus,
 } from "./src/todo-logic.ts";
 
 const TOOL_NAME = "todo";
@@ -97,7 +99,20 @@ const todoParameters = Type.Object({
 	),
 });
 
-type TodoInput = Static<typeof todoParameters>;
+// `StringEnum` returns a pi-schema Schema, which typebox's Static cannot read
+// (action would infer as `{}`). Declare the input type explicitly, as the
+// other published extensions do, and cast the validated params to it.
+type TodoInputItem = {
+	id: string;
+	content: string;
+	status?: TodoStatus;
+	priority?: TodoPriority;
+};
+
+type TodoInput = {
+	action: "read" | "write";
+	todos?: TodoInputItem[];
+};
 
 export default function nemochonkTodo(pi: ExtensionAPI) {
 	let todos: Todo[] = [];
@@ -192,7 +207,7 @@ export default function nemochonkTodo(pi: ExtensionAPI) {
 		executionMode: "sequential",
 
 		async execute(_toolCallId, params, _signal, _onUpdate, _ctx) {
-			const input = params as TodoInput;
+			const input = params as unknown as TodoInput;
 
 			if (input.action === "read") {
 				return {
@@ -220,7 +235,7 @@ export default function nemochonkTodo(pi: ExtensionAPI) {
 		},
 
 		renderCall(args, theme) {
-			const input = (args ?? {}) as Partial<TodoInput>;
+			const input = (args ?? {}) as unknown as Partial<TodoInput>;
 			let line = theme.fg("toolTitle", theme.bold("todo "));
 			line += theme.fg("muted", input.action ?? "");
 			if (input.action === "write" && Array.isArray(input.todos)) {
