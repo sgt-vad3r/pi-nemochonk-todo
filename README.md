@@ -63,7 +63,8 @@ The `todo` tool is registered with `defaultActive: false`. It is activated by:
 `promptGuidelines` follow the active tool set, so a non-NemoChonk model never
 sees the todo guidance.
 
-Set `PI_NEMOCHONK_TOOLS=0` to disable activation entirely.
+Set `PI_NEMOCHONK_TOOLS=0` to disable the tool, including removing an
+already-active or restored instance.
 
 ## What it provides
 

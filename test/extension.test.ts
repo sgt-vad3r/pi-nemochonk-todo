@@ -149,6 +149,21 @@ test("PI_NEMOCHONK_TOOLS=0 disables activation", async () => {
 	}
 });
 
+test("PI_NEMOCHONK_TOOLS=0 removes an already active todo tool", async () => {
+	const previous = process.env.PI_NEMOCHONK_TOOLS;
+	process.env.PI_NEMOCHONK_TOOLS = "0";
+	try {
+		const h = makeHarness(["read", "todo"]);
+		await h.fire("session_start", {}, ctxWith(NEMO));
+		assert.deepEqual(h.getActive(), ["read"]);
+		await h.fire("model_select", { model: NEMO }, {});
+		assert.deepEqual(h.getActive(), ["read"]);
+	} finally {
+		if (previous === undefined) delete process.env.PI_NEMOCHONK_TOOLS;
+		else process.env.PI_NEMOCHONK_TOOLS = previous;
+	}
+});
+
 // ---------- state ----------
 
 test("write then read returns the stored list", async () => {
