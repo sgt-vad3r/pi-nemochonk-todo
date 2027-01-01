@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this package.
+
+## [0.2.0] - 2026-12-31
+
+- Renamed to `pi-nemochonk-todo`.
+- The `todo` tool is now active **only** while a NemoChonk model is in use
+  (`defaultActive: false`, enabled on `session_start` / `model_select` when the
+  model provider or id contains `nemochonk`). Switching to another model
+  disables the tool and its `promptGuidelines`.
+- `PI_NEMOCHONK_TOOLS=0` disables activation entirely.
+- Pure logic moved to `src/todo-logic.ts` (unit-tested).
+- Extension wiring covered by `test/extension.test.ts` (gating, events, state
+  reconstruction, execution, prepareArguments, rendering, `/todo`).
+- Package metadata for npm / Pi package gallery: `pi-package` keyword,
+  peer dependencies, `files`, repository/homepage/bugs, LICENSE, CHANGELOG.
+
+## [0.1.0] - 2026-12-31
+
+- Initial `todo` tool port of Mistral Vibe's built-in tool
+  (`vibe/core/tools/builtins/todo.py`) with its `prompts/todo.md` guidance.
+- `action: read | write`, one `in_progress` max, ≤100 items, unique ids.
+- `/todo` command.
+- State persisted in tool-result `details`, reconstructed from the active
+  branch (`session_start`, `session_tree`).
+- Accepts JSON-string arguments (`mistral-vibe#271`).
