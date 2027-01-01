@@ -1,6 +1,6 @@
 {
   "name": "pi-nemochonk-todo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Harness support for Mistral 5 Nano (NemoChonk) in Pi: Mistral Vibe's built-in todo tool, active only while a NemoChonk model is in use.",
   "type": "module",
   "license": "MIT",

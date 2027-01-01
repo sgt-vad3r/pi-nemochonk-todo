@@ -2,6 +2,13 @@
 
 All notable changes to this package.
 
+## [0.2.1] - 2027-01-01
+
+- Leaner `promptGuidelines`: plan once, update the list only when all steps
+  finish or you are blocked (instead of after each step); shorter tool
+  description. Measured on the eval task: 5 -> 3 todo calls, 11 -> 9 turns,
+  same quality score.
+
 ## [0.2.0] - 2026-12-31
 
 - Renamed to `pi-nemochonk-todo`.

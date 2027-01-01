@@ -185,16 +185,14 @@ export default function nemochonkTodo(pi: ExtensionAPI) {
 		defaultActive: false,
 		description:
 			"Maintain a task list for the current work. Use 'write' with the complete list " +
-			"to record the steps of a multi-step task and update their status as you go; " +
-			"'read' to view the current list. The list is the plan: keep it current.",
+			"to record the steps of a multi-step task; 'read' to view the current list.",
 		promptSnippet: "Track multi-step work in a todo list (action: read | write)",
 		promptGuidelines: [
-			"Give the user a plan in the todo tool before starting a task with 3 or more distinct steps, then keep it current as you work.",
-			"Use todo with action='write' and the complete list to record the steps of a multi-step task; each item needs a unique id and a content string.",
-			"Mark exactly one todo in_progress before you start working on it, and mark it completed as soon as it is actually done.",
-			"Only mark a todo completed when the work is fully done: never if tests are failing, the change is partial, or an error is unresolved. Add a new todo describing the blocker instead.",
-			"After an interjection or a new instruction, re-read the todo list and continue the remaining in_progress and pending items instead of stopping.",
-			"Keep the todo list small and actionable: prefer 3-8 items and remove tasks that are no longer relevant rather than marking them cancelled.",
+			"Use todo once to plan a task with 3 or more distinct steps before starting; skip it for simple work.",
+			"Write the complete list to todo with action='write'; each item needs a unique id and a content string.",
+			"Keep one todo in_progress at a time; do not rewrite the list after every step — update it again only when all steps finish or you are blocked.",
+			"Only mark a todo completed when the work is fully done: never if tests are failing or the change is partial.",
+			"After an interjection, re-read the todo list and resume the remaining items instead of stopping.",
 		],
 		parameters: todoParameters,
 		// Some endpoints/models send arguments as a JSON string (mistral-vibe#271).
